@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastrar Ponto — EcoLumi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="32" cy="34" rx="26" ry="12" transform="rotate(-22 32 34)" stroke="#FF94B2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 25C25 17 34 15 41 20L44 16L45 27L34 26L37 23C32 20 27 22 25 27L22 25Z" fill="#C5E09B"/>
+          <path d="M20 42C16 35 18 28 24 25L20 42Z" fill="#7FB069"/>
+          <path d="M32 49C32 35 41 26 52 24C49 36 42 46 32 49Z" fill="#4A7C59"/>
+          <path d="M32 49C35 40 41 34 49 31" stroke="#C5E09B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M51 12L52.5 15.5L56 17L52.5 18.5L51 22L49.5 18.5L46 17L49.5 15.5L51 12Z" fill="#C5E09B"/>
+          <path d="M13 15L14 17.5L16.5 18.5L14 19.5L13 22L12 19.5L9.5 18.5L12 17.5L13 15Z" fill="#FF94B2"/>
+        </svg>
+        <span class="brand-name"><span class="eco">Eco</span><span class="lumi">Lumi</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-btn" href="index.html">Pontos de Descarte</a>
+        <a class="nav-btn" href="sobre.html">Sobre Green IT</a>
+        <a class="nav-btn cta-pink active" href="cadastrar_ponto.html">+ Cadastrar Ponto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="api-status-bar" id="apiStatusBar">
+      <span class="status-dot" id="apiStatusDot"></span>
+      <span id="apiStatusText">Verificando conexão com a API...</span>
+    </div>
+
+    <div class="form-wrapper">
+      <h2 id="formTitulo">Cadastrar <span>novo ponto</span></h2>
+      <p class="form-subtitle">
+        Preencha os dados reais do local de descarte no DF. Confira sempre quais materiais o ponto realmente aceita.
+      </p>
+
+      <form id="pontoForm" novalidate>
+        <input type="hidden" id="pontoId" />
+
+        <div class="form-grid">
+          <div class="field-group form-full">
+            <label for="nome">Nome do ponto de coleta *</label>
+            <input type="text" id="nome" required placeholder="Ex.: PEV Parque da Cidade — Estacionamento 4" />
+          </div>
+
+          <div class="field-group">
+            <label for="regiao_id">Região Administrativa *</label>
+            <select id="regiao_id" required>
+              <option value="">Selecione a região</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="contato">Contato (telefone ou site)</label>
+            <input type="tel" id="contato" placeholder="Ex.: (61) 3213-0153" />
+          </div>
+
+          <div class="field-group form-full">
+            <label for="endereco">Endereço completo *</label>
+            <input type="text" id="endereco" required placeholder="Ex.: SGAS 901, Plano Piloto, Brasília - DF" />
+          </div>
+
+          <div class="field-group form-full">
+            <label for="tipos_aceitos">Tipos de materiais aceitos *</label>
+            <input type="text" id="tipos_aceitos" required placeholder="Ex.: pilhas, baterias, celulares, computadores, placas" />
+            <span class="form-hint">Separe os materiais por vírgula para facilitar a busca.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="horario">Horário de funcionamento *</label>
+            <input type="text" id="horario" required placeholder="Ex.: Seg a Sex, 8h às 17h" />
+          </div>
+
+          <div class="field-group">
+            <label for="fonte">Fonte da informação *</label>
+            <input type="text" id="fonte" required placeholder="Ex.: SLU-DF / Green Eletron / Sema-DF" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="index.html">Cancelar</a>
+          <button type="submit" class="btn btn-pink" id="btnSalvarPonto">Salvar ponto</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-name" style="font-size: 1.3rem;">
+          <span class="eco">Eco</span><span class="lumi">Lumi</span>
+        </span>
+        <p>Projeto Final — Técnico em Desenvolvimento de Sistemas • SENAI-DF</p>
+      </div>
+      <div class="footer-team">
+        <strong>Equipe EcoLumi</strong>
+        <span>Ana Laura • Luisa Guimarães • Sarah Isabela • Ana Laissa</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/cadastrar_ponto.js"></script>
+</body>
+</html>
