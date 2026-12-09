@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoLumi — Descarte Consciente no DF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="32" cy="34" rx="26" ry="12" transform="rotate(-22 32 34)" stroke="#FF94B2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 25C25 17 34 15 41 20L44 16L45 27L34 26L37 23C32 20 27 22 25 27L22 25Z" fill="#C5E09B"/>
+          <path d="M20 42C16 35 18 28 24 25L20 42Z" fill="#7FB069"/>
+          <path d="M32 49C32 35 41 26 52 24C49 36 42 46 32 49Z" fill="#4A7C59"/>
+          <path d="M32 49C35 40 41 34 49 31" stroke="#C5E09B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M51 12L52.5 15.5L56 17L52.5 18.5L51 22L49.5 18.5L46 17L49.5 15.5L51 12Z" fill="#C5E09B"/>
+          <path d="M13 15L14 17.5L16.5 18.5L14 19.5L13 22L12 19.5L9.5 18.5L12 17.5L13 15Z" fill="#FF94B2"/>
+        </svg>
+        <span class="brand-name"><span class="eco">Eco</span><span class="lumi">Lumi</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-btn active" href="index.html">Pontos de Descarte</a>
+        <a class="nav-btn" href="sobre.html">Sobre Green IT</a>
+        <a class="nav-btn cta-pink" href="cadastrar_ponto.html">+ Cadastrar Ponto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="api-status-bar" id="apiStatusBar">
+      <span class="status-dot" id="apiStatusDot"></span>
+      <span id="apiStatusText">Verificando conexão com a API...</span>
+    </div>
+
+    <div class="hero">
+      <div class="hero-badge">✦ Green IT no Distrito Federal</div>
+      <h1>Encontre onde descartar seu <span>lixo eletrônico</span> com segurança</h1>
+      <p>
+        Consulte pontos de coleta confiáveis nas Regiões Administrativas do DF para pilhas,
+        baterias, celulares, placas e computadores. Tecnologia consciente iluminando o futuro.
+      </p>
+
+      <div class="extras-toolbar">
+        <button type="button" class="btn btn-pink btn-sm" id="btnPontoMaisProximo">📍 Ponto mais próximo de mim</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnToggleMapa">🗺️ Ocultar mapa</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnGerarPDF">📄 Baixar lista em PDF</button>
+      </div>
+    </div>
+
+    <div class="nearest-banner" id="nearestBanner">
+      <div class="nearest-info" id="nearestInfo"></div>
+      <div class="nearest-actions" id="nearestActions"></div>
+    </div>
+
+    <div class="filters-card">
+      <div class="filters-grid">
+        <div class="field-group">
+          <label for="filtroRegiao">Região Administrativa (DF)</label>
+          <select id="filtroRegiao">
+            <option value="">Todas as regiões</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="filtroTipo">Tipo de material</label>
+          <input type="text" id="filtroTipo" placeholder="Ex.: pilhas, baterias, celulares, placas..." />
+        </div>
+
+        <button class="btn btn-ghost" id="btnLimparFiltros" type="button">Limpar filtros</button>
+      </div>
+
+      <div class="quick-chips">
+        <span>Busca rápida:</span>
+        <button type="button" class="chip" data-material="pilhas">Pilhas</button>
+        <button type="button" class="chip" data-material="baterias">Baterias</button>
+        <button type="button" class="chip" data-material="celulares">Celulares</button>
+        <button type="button" class="chip" data-material="computadores">Computadores</button>
+        <button type="button" class="chip" data-material="placas">Placas eletrônicas</button>
+      </div>
+    </div>
+
+    <div class="map-wrapper" id="mapWrapper">
+      <div class="map-header">
+        <h2>🗺️ Mapa Interativo — Pontos de Coleta no DF</h2>
+        <div class="map-legend">
+          <span><i class="legend-dot" style="background:#C5E09B;"></i>Ponto de descarte</span>
+          <span><i class="legend-dot" style="background:#FF94B2;"></i>Sua localização</span>
+        </div>
+      </div>
+      <div id="mapaDF" role="region" aria-label="Mapa dos pontos de descarte no Distrito Federal"></div>
+    </div>
+
+    <div class="results-header">
+      <p class="results-count" id="resultsCount">Carregando pontos...</p>
+    </div>
+
+    <div class="pontos-grid" id="pontosGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalExcluir" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-box">
+      <h3 id="modalTitulo">Excluir ponto de descarte?</h3>
+      <p id="modalMensagem">Tem certeza que deseja remover este ponto? Essa ação não pode ser desfeita.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="fecharModalExcluir()">Cancelar</button>
+        <button type="button" class="btn btn-pink btn-sm" id="btnConfirmarExclusao">Sim, excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-name" style="font-size: 1.3rem;">
+          <span class="eco">Eco</span><span class="lumi">Lumi</span>
+        </span>
+        <p>Projeto Final — Técnico em Desenvolvimento de Sistemas • SENAI-DF</p>
+      </div>
+      <div class="footer-team">
+        <strong>Equipe EcoLumi</strong>
+        <span>Ana Laura • Luisa Guimarães • Sarah Isabela • Ana Laissa</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/listar_pontos.js"></script>
+</body>
+</html>
